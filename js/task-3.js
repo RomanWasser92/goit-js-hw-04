@@ -1,20 +1,28 @@
 
-function filterArray(numbers, value) {
 
-    let arrayMoreValue = [];
+const profile = {
 
-    for (let i = 0; i < numbers.length; i++) {
+    userName: 'Jacob',
+    playTime: 300,
 
-        if (numbers[i] > value) {
+    changeUserName(newName) {
+        this.userName = newName;
+    },
 
-            arrayMoreValue = arrayMoreValue.concat(numbers[i])
-        }
+    updatePlayTime(hours) {
+        this.playTime += hours;
+    },
+
+    getInfo() {
+        return `${this.userName} has ${this.playTime} active hours!`;
     }
-    return arrayMoreValue;
 }
 
-console.log(filterArray([1, 2, 3, 4, 5], 3)); // [4, 5]
-console.log(filterArray([1, 2, 3, 4, 5], 4)); // [5]
-console.log(filterArray([1, 2, 3, 4, 5], 5)); // []
-console.log(filterArray([12, 24, 8, 41, 76], 38)); // [41, 76]
-console.log(filterArray([12, 24, 8, 41, 76], 20)); // [24, 41, 76]
+
+console.log(profile.getInfo()); // "Jacob has 300 active hours!"
+
+profile.changeUserName("Marco");
+console.log(profile.getInfo()); // "Marco has 300 active hours!"
+
+profile.updatePlayTime(20);
+console.log(profile.getInfo()); // "Marco has 320 active hours!"
